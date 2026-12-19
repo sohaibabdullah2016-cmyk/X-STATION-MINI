@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X STATION MINI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🎮 X STATION</h1>
+  <p>One Console. Two Worlds. Endless Possibilities.</p>
+</header>
+
+<section id="login" class="panel login-box">
+  <h2>Welcome to X STATION</h2>
+  <input id="username" placeholder="Username" autocomplete="username">
+  <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+  <button onclick="login()">Login</button>
+  <p id="loginMessage"></p>
+  <small>Demo login: Sohaib / 1234</small>
+</section>
+
+<section id="lockScreen" class="panel login-box" hidden>
+  <h2>🔒 Account Locked</h2>
+  <input id="unlockPassword" type="password" placeholder="Enter password">
+  <button onclick="unlockAccount()">Unlock</button>
+  <p id="unlockMessage"></p>
+</section>
+
+<div id="home" hidden>
+  <nav>
+    <button onclick="showPage('dashboard')">Home</button>
+    <button onclick="showPage('playstation')">PlayStation</button>
+    <button onclick="showPage('xbox')">Xbox</button>
+    <button onclick="showPage('games')">Games</button>
+    <button onclick="showPage('friends')">Friends</button>
+    <button onclick="showPage('gifts')">Gifts</button>
+    <button onclick="showPage('disc')">Disc</button>
+    <button onclick="showPage('storage')">Storage</button>
+    <button onclick="showPage('settings')">Settings</button>
+    <button onclick="showPage('security')">Security</button>
+    <button onclick="showPage('profile')">Profile</button>
+    <button onclick="showPage('achievements')">Achievements</button>
+    <button onclick="showPage('store')">Store</button>
+    <button onclick="showPage('downloads')">Downloads</button>
+    <button onclick="showPage('party')">Party</button>
+    <button onclick="showPage('controller')">Controller</button>
+    <button onclick="showPage('gallery')">Gallery</button>
+    <button onclick="showPage('power')">Power</button>
+  </nav>
+
+  <section id="dashboard" class="panel page">
+    <h2>Dashboard</h2>
+    <div class="info-grid">
+      <div class="info-card"><h3>16 TB</h3><p>Storage concept</p></div>
+      <div class="info-card"><h3>🎮</h3><p>Game Library</p></div>
+      <div class="info-card"><h3>👥</h3><p>Friends</p></div>
+      <div class="info-card"><h3>🎁</h3><p>Gift Center</p></div>
+    </div>
+    <p id="systemStatus">X STATION is ready!</p>
+  </section>
+
+  <section id="playstation" class="panel page" hidden>
+    <h2>PlayStation World 🔵</h2><p>Welcome to PlayStation World.</p>
+    <button onclick="showPage('games')">Open Games</button>
+  </section>
+
+  <section id="xbox" class="panel page" hidden>
+    <h2>Xbox World 🟢</h2><p>Welcome to Xbox World.</p>
+    <button onclick="showPage('games')">Open Games</button>
+  </section>
+
+  <section id="games" class="panel page" hidden>
+    <h2>Game Library</h2>
+    <div class="games-grid">
+      <div class="game-card"><div class="game-icon">⭕</div><h3>X-O Challenge</h3><p>Playable two-player game</p><button onclick="playGame('X-O Challenge')">Play</button></div>
+      <div class="game-card"><div class="game-icon">🏎️</div><h3>X STATION RACING</h3><p>Playable arcade racing</p><button onclick="playRacing()">Play</button></div>
+    </div>
+
+    <div id="gameScreen" class="game-screen" hidden>
+      <h2 id="gameTitle">X-O Challenge</h2><h3 id="gameStatus">Turn: X</h3>
+      <div class="xo-board">
+        <button class="xo-cell" onclick="makeMove(0)"></button><button class="xo-cell" onclick="makeMove(1)"></button><button class="xo-cell" onclick="makeMove(2)"></button>
+        <button class="xo-cell" onclick="makeMove(3)"></button><button class="xo-cell" onclick="makeMove(4)"></button><button class="xo-cell" onclick="makeMove(5)"></button>
+        <button class="xo-cell" onclick="makeMove(6)"></button><button class="xo-cell" onclick="makeMove(7)"></button><button class="xo-cell" onclick="makeMove(8)"></button>
+      </div>
+      <button onclick="restartGame()">Restart</button><button class="secondary" onclick="closeGame()">Exit Game</button>
+    </div>
+
+    <div id="racingScreen" class="racing-screen" hidden>
+      <h2>🏎️ X STATION RACING</h2>
+      <div class="race-top">
+        <strong>Score: <span id="raceScore">0</span></strong>
+        <label>Car:
+          <select id="carColor">
+            <option value="#168bff">Blue</option><option value="#ff3030">Red</option>
+            <option value="#f5d442">Yellow</option><option value="#eeeeee">White</option>
+          </select>
+        </label>
+      </div>
+      <canvas id="raceCanvas" width="320" height="500"></canvas>
+      <p>Use ← → arrow keys or the buttons to steer.</p>
+      <div class="race-controls">
+        <button onpointerdown="moveCar(-1)">⬅️ LEFT</button>
+        <button onpointerdown="moveCar(1)">RIGHT ➡️</button>
+      </div>
+      <h3 id="raceMessage">Choose your car and press Start!</h3>
+      <button onclick="startRacing()">Start / Restart</button>
+      <button class="secondary" onclick="pauseRacing()">Pause / Resume</button>
+      <button class="secondary" onclick="exitRacing()">Exit</button>
+    </div>
+  </section>
+
+  <section id="friends" class="panel page" hidden>
+    <h2>Friends</h2><input id="friendName" placeholder="Friend name">
+    <button onclick="addFriend()">Add Friend</button><ul id="friendsList"></ul>
+  </section>
+
+  <section id="gifts" class="panel page" hidden>
+    <h2>Gift Center 🎁</h2><input id="giftGame" placeholder="Game name">
+    <select id="giftFriend"><option value="">Choose a friend</option></select>
+    <button onclick="sendGift()">Prepare Demo Gift</button><p id="giftMessage"></p>
+  </section>
+
+  <section id="disc" class="panel page" hidden>
+    <h2>Disc Drive 💿</h2><div id="discStatus">No disc inserted</div>
+    <button onclick="insertDisc()">Insert Disc</button><button onclick="ejectDisc()">Eject Disc</button>
+  </section>
+
+  <section id="storage" class="panel page" hidden>
+    <h2>Storage</h2><p>Total: 16 TB (concept)</p><p id="storageText">Used: 0 TB / Free: 16 TB</p>
+    <div class="storage-bar"><div id="storageProgress"></div></div>
+    <button onclick="addGameStorage()">Install Demo Game (+0.5 TB)</button><button onclick="resetStorage()">Reset Storage</button>
+  </section>
+
+  <section id="settings" class="panel page" hidden>
+    <h2>Settings</h2>
+    <label>Language</label><select id="language"><option>English</option><option>Arabic</option></select>
+    <label>Volume</label><input type="range" id="volume" min="0" max="100" value="50">
+    <label>System Color</label><input type="color" id="systemColor" value="#168bff">
+    <label>Screen Quality</label><select id="quality"><option>1080p</option><option>1440p</option><option>4K</option></select>
+    <button onclick="saveSettings()">Save Settings</button><p id="settingsMessage"></p>
+  </section>
+
+  <section id="security" class="panel page" hidden>
+    <h2>Security 🔒</h2><input id="newPassword" type="password" placeholder="New demo password">
+    <button onclick="changePassword()">Change Password</button><button onclick="lockAccount()">Lock Account</button>
+    <p id="securityMessage"></p>
+  </section>
+
+  <section id="profile" class="panel page" hidden>
+    <h2>Player Profile</h2><h3 id="profileName">Sohaib</h3>
+    <input id="newProfileName" placeholder="New player name"><button onclick="saveProfile()">Save Profile</button>
+  </section>
+
+  <section id="achievements" class="panel page" hidden>
+    <h2>Achievements 🏆</h2><p class="unlocked">🏆 First Login - UNLOCKED</p>
+    <p id="friendAchievement">👥 Social Player - LOCKED</p><p id="discAchievement">💿 Disc Master - LOCKED</p>
+  </section>
+
+  <section id="store" class="panel page" hidden>
+    <h2>X STATION Store</h2><h3>Demo Coins: <span id="coinBalance">1000</span></h3>
+    <div class="game-card"><div class="game-icon">⭕</div><h3>X-O Challenge</h3><p>100 Coins</p><button onclick="buyGame('X-O Challenge',100)">Buy</button></div>
+    <div class="game-card"><div class="game-icon">🏎️</div><h3>X STATION RACING</h3><p>150 Coins</p><button onclick="buyGame('X STATION RACING',150)">Buy</button></div>
+    <p id="storeMessage"></p>
+  </section>
+
+  <section id="downloads" class="panel page" hidden>
+    <h2>Downloads</h2><p>Demo Game</p><progress value="60" max="100"></progress>
+    <p>Another Demo Game</p><progress value="30" max="100"></progress>
+    <small>Sample progress only; no real files are downloaded.</small>
+  </section>
+
+  <section id="party" class="panel page" hidden>
+    <h2>Party</h2><input id="partyName" placeholder="Party name">
+    <button onclick="createParty()">Create Party</button><button onclick="addPartyMember()">Add a Friend</button>
+    <ul id="partyMembers"></ul><p id="partyMessage"></p>
+  </section>
+
+  <section id="controller" class="panel page" hidden>
+    <h2>Controller Settings 🎮</h2><label>Sensitivity</label>
+    <input type="range" id="sensitivity" min="1" max="10" value="5"><p id="sensitivityValue">5</p>
+    <label>Vibration</label><select id="vibration"><option>On</option><option>Off</option></select>
+    <button onclick="saveController()">Save</button><p id="controllerMessage"></p>
+  </section>
+
+  <section id="gallery" class="panel page" hidden>
+    <h2>Gallery 🖼️</h2><input type="file" id="galleryFile" accept="image/*"><div id="galleryPreview"></div>
+  </section>
+
+  <section id="power" class="panel page" hidden>
+    <h2>Power Menu</h2><button onclick="restartSystem()">Restart Demo</button>
+    <button onclick="sleepSystem()">Sleep Mode</button><button onclick="wakeSystem()">Wake Up</button><p id="powerMessage"></p>
+  </section>
+
+  <footer><button class="logout" onclick="logout()">Logout</button><p>©️ X STATION MINI</p></footer>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

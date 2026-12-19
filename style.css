@@ -1,0 +1,52 @@
+:root { --light-color: #168bff; }
+* { box-sizing: border-box; }
+body { margin:0; padding:20px; background:#081426; color:white; font-family:Arial,Helvetica,sans-serif; }
+header { text-align:center; padding:25px 10px; }
+header h1 { color:var(--light-color); font-size:42px; margin-bottom:10px; }
+header p { color:#b9cce5; }
+h2 { color:var(--light-color); }
+.panel { background:#12233d; padding:25px; border:1px solid #29466b; border-radius:15px; margin:20px auto; max-width:1000px; }
+.login-box { max-width:400px; text-align:center; }
+input,select { display:block; width:100%; padding:12px; margin:12px 0; border:1px solid #456486; border-radius:8px; background:#eaf3ff; color:#10213a; font-size:16px; }
+label { display:block; margin-top:18px; color:#c9dcf5; }
+input[type="range"] { accent-color:var(--light-color); }
+button { background:var(--light-color); color:#061426; border:2px solid var(--light-color); border-radius:8px; padding:11px 16px; margin:5px; font-size:15px; font-weight:bold; cursor:pointer; transition:.2s; }
+button:hover { background:transparent; color:white; }
+button.secondary { background:#29466b; border-color:#456486; color:white; }
+nav { display:flex; flex-wrap:wrap; justify-content:center; gap:7px; margin:20px auto; max-width:1100px; }
+nav button { margin:0; }
+.info-grid,.games-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:15px; margin-top:20px; }
+.info-card,.game-card { background:#1c3455; padding:20px; text-align:center; border-radius:12px; border:1px solid #35577f; margin:12px 0; }
+.info-card h3 { color:var(--light-color); }
+.game-icon { font-size:45px; }
+.game-card p { color:#b9cce5; }
+#friendsList,#partyMembers { padding-left:25px; }
+#friendsList li,#partyMembers li { padding:8px; margin:8px 0; background:#1c3455; border-radius:8px; }
+#discStatus { background:#1c3455; border-radius:10px; padding:20px; margin:15px 0; text-align:center; font-size:20px; }
+.storage-bar { width:100%; height:25px; background:#263653; border-radius:20px; overflow:hidden; margin:15px 0; }
+#storageProgress { width:0%; height:100%; background:var(--light-color); transition:.3s; }
+.unlocked { color:#00ff88; font-weight:bold; }
+#friendAchievement,#discAchievement { color:#ffcc44; font-weight:bold; }
+progress { width:100%; height:18px; accent-color:var(--light-color); }
+.game-screen,.racing-screen { background:#081426; border:2px solid var(--light-color); border-radius:15px; padding:20px; text-align:center; margin-top:20px; }
+.xo-board { display:grid; grid-template-columns:repeat(3,90px); gap:8px; justify-content:center; margin:20px auto; }
+.xo-cell { width:90px; height:90px; font-size:35px; background:#1c3455; color:white; border:2px solid var(--light-color); border-radius:10px; margin:0; }
+.xo-cell:hover { background:#29466b; }
+.race-top { display:flex; justify-content:center; align-items:center; gap:25px; flex-wrap:wrap; }
+.race-top select { width:auto; min-width:120px; }
+#raceCanvas { display:block; width:100%; max-width:320px; height:auto; margin:15px auto; background:#333; border:3px solid white; border-radius:10px; }
+.race-controls { display:flex; justify-content:center; gap:20px; }
+.race-controls button { min-width:110px; font-size:18px; touch-action:none; user-select:none; }
+#galleryPreview img { max-width:100%; max-height:350px; margin-top:15px; border-radius:12px; border:2px solid var(--light-color); }
+footer { text-align:center; padding:25px; color:#b9cce5; }
+.logout { background:#e34b5b; border-color:#e34b5b; color:white; }
+[hidden] { display:none !important; }
+
+@media(max-width:600px) {
+  body { padding:10px; }
+  header h1 { font-size:32px; }
+  .panel { padding:15px; }
+  nav button { flex:1 1 40%; }
+  .xo-board { grid-template-columns:repeat(3,75px); }
+  .xo-cell { width:75px; height:75px; }
+}
