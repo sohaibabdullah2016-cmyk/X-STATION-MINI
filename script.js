@@ -1,233 +1,339 @@
 
-// X STATION MINI
-// Browser demo with automatic saving
-
-const SAVE_KEY = "xStationSavedData";
-
 let data = {
-  username: "Sohaib",
-  password: "1234",
+  username: "sohaib",
+  password: "1989",
   coins: 1000,
-  friends: [],
   purchasedGames: [],
-  usedStorage: 0,
-  installedDemo: false,
-  discInserted: false,
-  partyCreated: false,
-  partyMembers: [],
+  friends: [],
   gifts: [],
-  settings: {
-    theme: "#168bff",
-    volume: 70,
-    quality: "High"
-  },
+  parties: [],
+  discStatus: false,
+  usedStorage: 0,
+  carColor: "#168bff",
+  theme: "dark",
+  language: "en",
+  volume: 50,
+  quality: "Medium",
   galleryImage: ""
 };
 
-let loggedIn = false;
+const translations = {
+  en: {
+    tagline: "Your Gaming World",
+    welcomeBack: "Welcome Back",
+    login: "Login",
+    logout: "Logout",
+    coins: "Coins",
+    home: "Home",
+    games: "Games",
+    store: "Store",
+    friends: "Friends",
+    gifts: "Gifts",
+    party: "Party",
+    disc: "Disc",
+    storage: "Storage",
+    controller: "Controller",
+    gallery: "Gallery",
+    settings: "Settings",
+    security: "Security",
+    heroTitle: "Welcome to X STATION",
+    heroText: "One console. More gaming possibilities.",
+    gamesDescription: "Play your mini games.",
+    storeDescription: "Explore the store.",
+    friendsDescription: "Connect with friends.",
+    openGames: "Open Games",
+    openStore: "Open Store",
+    openFriends: "Open Friends",
+    myGames: "My Games",
+    twoPlayers: "A two-player game.",
+    threeLaneRace: "Race on a road with 3 lanes!",
+    play: "Play",
+    restart: "Restart",
+    close: "Close",
+    score: "Score",
+    threeLanes: "Three-lane racing",
+    carColor: "Car Color",
+    startRace: "Start Race",
+    storeTitle: "X STATION Store",
+    storeIntro: "Buy games using your demo coins.",
+    buy: "Buy",
+    myPurchases: "My Purchases",
+    friendPlaceholder: "Friend username",
+    addFriend: "Add Friend",
+    sendGift: "Send a Gift",
+    send: "Send",
+    giftHistory: "Gift History",
+    partyPlaceholder: "Party name",
+    createParty: "Create Party",
+    discDrive: "Disc Drive",
+    discDescription: "Insert or remove a disc.",
+    insertDisc: "Insert Disc",
+    ejectDisc: "Eject Disc",
+    used: "Used",
+    available: "Available",
+    controllerDescription: "Custom X STATION controller.",
+    galleryDescription: "Choose an image to save.",
+    language: "Language",
+    theme: "Theme",
+    darkBlue: "Dark Blue",
+    lightTheme: "Light",
+    volume: "Volume",
+    graphics: "Graphics Quality",
+    changePasswordText: "Change your demo password.",
+    newPasswordPlaceholder: "New password",
+    changePassword: "Change Password",
+    playerTurn: "Player {player}'s turn",
+    playerWins: "Player {player} wins!",
+    draw: "It's a draw!",
+    wrongLogin: "Wrong username or password!",
+    gameOwned: "You already own {name}!",
+    noCoins: "Not enough coins!",
+    purchased: "{name} purchased successfully!",
+    enterFriend: "Enter a username.",
+    noSelf: "You cannot add yourself.",
+    alreadyFriend: "This friend is already added.",
+    friendAdded: "Friend added!",
+    enterParty: "Enter a party name.",
+    partyCreated: "Party created in the demo!",
+    giftSent: "Gift sent in the demo!",
+    addFriendFirst: "Add this friend first.",
+    enterGiftFriend: "Enter a friend's username.",
+    discInserted: "A disc is inserted. 💿",
+    noDisc: "No disc inserted.",
+    raceStarted: "Race started!",
+    gameOver: "Game Over! Score: {score}",
+    chooseSmallImage: "Please choose an image smaller than 1 MB.",
+    settingsSaved: "Settings saved!",
+    shortPassword: "Password must be at least 4 characters.",
+    passwordChanged: "Password changed successfully!",
+    noPurchases: "No purchases yet."
+  },
 
-// LOAD AND SAVE
+  ar: {
+    tagline: "عالمك الخاص للألعاب",
+    welcomeBack: "مرحباً بعودتك",
+    login: "تسجيل الدخول",
+    logout: "تسجيل الخروج",
+    coins: "العملات",
+    home: "الرئيسية",
+    games: "الألعاب",
+    store: "المتجر",
+    friends: "الأصدقاء",
+    gifts: "الهدايا",
+    party: "الحفلة",
+    disc: "القرص",
+    storage: "التخزين",
+    controller: "وحدة التحكم",
+    gallery: "معرض الصور",
+    settings: "الإعدادات",
+    security: "الأمان",
+    heroTitle: "مرحباً بك في X STATION",
+    heroText: "جهاز واحد. إمكانيات ألعاب أكثر.",
+    gamesDescription: "العب ألعابك المصغرة.",
+    storeDescription: "اكتشف المتجر.",
+    friendsDescription: "تواصل مع أصدقائك.",
+    openGames: "افتح الألعاب",
+    openStore: "افتح المتجر",
+    openFriends: "افتح الأصدقاء",
+    myGames: "ألعابي",
+    twoPlayers: "لعبة لشخصين.",
+    threeLaneRace: "تسابق على طريق به 3 مسارات!",
+    play: "العب",
+    restart: "إعادة اللعب",
+    close: "إغلاق",
+    score: "النقاط",
+    threeLanes: "سباق بثلاثة مسارات",
+    carColor: "لون السيارة",
+    startRace: "ابدأ السباق",
+    storeTitle: "متجر X STATION",
+    storeIntro: "اشترِ الألعاب باستخدام عملاتك التجريبية.",
+    buy: "شراء",
+    myPurchases: "مشترياتي",
+    friendPlaceholder: "اسم الصديق",
+    addFriend: "إضافة صديق",
+    sendGift: "إرسال هدية",
+    send: "إرسال",
+    giftHistory: "سجل الهدايا",
+    partyPlaceholder: "اسم الحفلة",
+    createParty: "إنشاء حفلة",
+    discDrive: "مشغل الأقراص",
+    discDescription: "أدخل القرص أو أخرجه.",
+    insertDisc: "إدخال القرص",
+    ejectDisc: "إخراج القرص",
+    used: "المستخدم",
+    available: "المتاح",
+    controllerDescription: "وحدة تحكم X STATION مخصصة.",
+    galleryDescription: "اختر صورة لحفظها.",
+    language: "اللغة",
+    theme: "المظهر",
+    darkBlue: "أزرق غامق",
+    lightTheme: "فاتح",
+    volume: "الصوت",
+    graphics: "جودة الرسومات",
+    changePasswordText: "غيّر كلمة مرور الحساب التجريبي.",
+    newPasswordPlaceholder: "كلمة المرور الجديدة",
+    changePassword: "تغيير كلمة المرور",
+    playerTurn: "دور اللاعب {player}",
+    playerWins: "اللاعب {player} فاز!",
+    draw: "تعادل!",
+    wrongLogin: "اسم المستخدم أو كلمة المرور غير صحيحة!",
+    gameOwned: "أنت تمتلك {name} بالفعل!",
+    noCoins: "العملات غير كافية!",
+    purchased: "تم شراء {name} بنجاح!",
+    enterFriend: "اكتب اسم المستخدم.",
+    noSelf: "لا يمكنك إضافة نفسك.",
+    alreadyFriend: "هذا الصديق موجود بالفعل.",
+    friendAdded: "تمت إضافة الصديق!",
+    enterParty: "اكتب اسم الحفلة.",
+    partyCreated: "تم إنشاء الحفلة في النسخة التجريبية!",
+    giftSent: "تم إرسال الهدية في النسخة التجريبية!",
+    addFriendFirst: "أضف هذا الصديق أولاً.",
+    enterGiftFriend: "اكتب اسم الصديق.",
+    discInserted: "يوجد قرص داخل الجهاز. 💿",
+    noDisc: "لا يوجد قرص داخل الجهاز.",
+    raceStarted: "بدأ السباق!",
+    gameOver: "انتهت اللعبة! نقاطك: {score}",
+    chooseSmallImage: "اختر صورة أصغر من 1 ميجابايت.",
+    settingsSaved: "تم حفظ الإعدادات!",
+    shortPassword: "كلمة المرور يجب أن تكون 4 أحرف على الأقل.",
+    passwordChanged: "تم تغيير كلمة المرور بنجاح!",
+    noPurchases: "لا توجد مشتريات حتى الآن."
+  }
+};
+
+function t(key, values = {}) {
+  let text = translations[data.language][key] || key;
+
+  Object.keys(values).forEach(name => {
+    text = text.replace("{" + name + "}", values[name]);
+  });
+
+  return text;
+}
+
+function applyLanguage() {
+  document.documentElement.lang = data.language;
+  document.documentElement.dir = data.language === "ar" ? "rtl" : "ltr";
+  document.body.dir = data.language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("[data-i18n]").forEach(element => {
+    const key = element.dataset.i18n;
+    if (translations[data.language][key]) {
+      element.textContent = t(key);
+    }
+  });
+
+  document.querySelectorAll("[data-placeholder]").forEach(element => {
+    const key = element.dataset.placeholder;
+    element.placeholder = t(key);
+  });
+
+  document.getElementById("languageSelect").value = data.language;
+
+  updateXOStatus();
+  updateDisc();
+  updateStore();
+  updateRaceMessage();
+}
+
+function changeLanguage() {
+  data.language = document.getElementById("languageSelect").value;
+  saveData();
+  applyLanguage();
+}
 
 function saveData() {
-  localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+  localStorage.setItem("xStationSavedData", JSON.stringify(data));
 }
 
 function loadData() {
-  const saved = localStorage.getItem(SAVE_KEY);
+  const saved = localStorage.getItem("xStationSavedData");
 
   if (saved) {
     try {
-      const parsed = JSON.parse(saved);
-      data = { ...data, ...parsed };
-      data.settings = {
-        theme: "#168bff",
-        volume: 70,
-        quality: "High",
-        ...(parsed.settings || {})
-      };
+      data = { ...data, ...JSON.parse(saved) };
     } catch (error) {
       console.log("Could not load saved data.");
     }
   }
-
-  applySettings();
-  updateDashboard();
 }
 
-// LOGIN
+loadData();
 
 function login() {
   const username = document.getElementById("username").value.trim();
   const password = document.getElementById("password").value;
 
   if (username === data.username && password === data.password) {
-    loggedIn = true;
+    document.getElementById("loginScreen").classList.add("hidden");
+    document.getElementById("app").classList.remove("hidden");
 
-    document.getElementById("login").hidden = true;
-    document.getElementById("home").hidden = false;
-    document.getElementById("profileName").textContent = data.username;
-    document.getElementById("loginMessage").textContent = "";
-
-    updateDashboard();
-    showPage("dashboard");
+    refreshAll();
+    showPage("home");
   } else {
-    document.getElementById("loginMessage").textContent =
-      "Wrong username or password!";
+    document.getElementById("loginMessage").textContent = t("wrongLogin");
   }
 }
 
 function logout() {
-  // Do not delete saved data!
-  loggedIn = false;
-
-  document.getElementById("home").hidden = true;
-  document.getElementById("login").hidden = false;
-  document.getElementById("password").value = "";
-  document.getElementById("loginMessage").textContent =
-    "You have logged out. Your data is saved.";
-
+  saveData();
   closeGame();
+  document.getElementById("app").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("password").value = "";
 }
 
-// NAVIGATION
-
 function showPage(pageName) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.hidden = true;
-  });
-
   closeGame();
 
-  const page = document.getElementById(pageName);
-  if (page) page.hidden = false;
+  document.querySelectorAll(".page").forEach(page => {
+    page.classList.add("hidden");
+  });
 
-  updateDashboard();
+  document.getElementById(pageName).classList.remove("hidden");
 
   if (pageName === "store") updateStore();
-  if (pageName === "friends") renderFriends();
-  if (pageName === "gifts") updateFriendSelect("giftFriend");
-  if (pageName === "party") updateParty();
+  if (pageName === "friends") updateFriends();
+  if (pageName === "gifts") updateGifts();
+  if (pageName === "party") updateParties();
   if (pageName === "disc") updateDisc();
   if (pageName === "storage") updateStorage();
   if (pageName === "gallery") updateGallery();
-  if (pageName === "settings") loadSettings();
 }
 
-// DASHBOARD
+function refreshAll() {
+  document.getElementById("coins").textContent = data.coins;
+  document.getElementById("welcomeText").textContent =
+    (data.language === "ar" ? "مرحباً، " : "Welcome, ") + data.username + "!";
 
-function updateDashboard() {
-  document.getElementById("coinCount").textContent = data.coins;
-  document.getElementById("storeCoins").textContent = data.coins;
-  document.getElementById("storageText").textContent =
-    data.usedStorage + " / 16 TB";
-  document.getElementById("friendCount").textContent =
-    data.friends.length;
-  document.getElementById("gameCount").textContent =
-    data.purchasedGames.length;
-}
+  document.getElementById("languageSelect").value = data.language;
+  document.getElementById("themeSelect").value = data.theme;
+  document.getElementById("volume").value = data.volume;
+  document.getElementById("quality").value = data.quality;
 
-// FRIENDS
-
-function addFriend() {
-  const input = document.getElementById("friendInput");
-  const name = input.value.trim();
-
-  if (!name) {
-    alert("Enter a friend's name.");
-    return;
-  }
-
-  if (name.toLowerCase() === data.username.toLowerCase()) {
-    alert("You cannot add yourself!");
-    return;
-  }
-
-  if (data.friends.some(friend =>
-    friend.toLowerCase() === name.toLowerCase()
-  )) {
-    alert("This friend already exists!");
-    return;
-  }
-
-  data.friends.push(name);
-  input.value = "";
-
-  saveData();
-  renderFriends();
-  updateDashboard();
-}
-
-function renderFriends() {
-  const list = document.getElementById("friendsList");
-  list.innerHTML = "";
-
-  data.friends.forEach((friend, index) => {
-    const li = document.createElement("li");
-    li.textContent = friend + " ";
-
-    const removeButton = document.createElement("button");
-    removeButton.textContent = "Remove";
-    removeButton.onclick = () => removeFriend(index);
-
-    li.appendChild(removeButton);
-    list.appendChild(li);
-  });
-
-  document.getElementById("friendAchievement").textContent =
-    data.friends.length >= 3 ? "🏆 Friend Collector!" : "";
-
-  updateFriendSelect("giftFriend");
-  updateFriendSelect("partyFriend");
-}
-
-function removeFriend(index) {
-  const removedFriend = data.friends[index];
-
-  data.friends.splice(index, 1);
-  data.partyMembers = data.partyMembers.filter(
-    member => member !== removedFriend
-  );
-
-  saveData();
-  renderFriends();
-  updateParty();
-  updateDashboard();
-}
-
-function updateFriendSelect(id) {
-  const select = document.getElementById(id);
-  if (!select) return;
-
-  select.innerHTML = "";
-
-  if (data.friends.length === 0) {
-    const option = document.createElement("option");
-    option.textContent = "Add friends first";
-    option.value = "";
-    select.appendChild(option);
-    return;
-  }
-
-  data.friends.forEach(friend => {
-    const option = document.createElement("option");
-    option.value = friend;
-    option.textContent = friend;
-    select.appendChild(option);
-  });
+  applyTheme();
+  applyLanguage();
+  updateStore();
+  updateFriends();
+  updateGifts();
+  updateParties();
+  updateDisc();
+  updateStorage();
+  updateGallery();
 }
 
 // STORE
 
 function buyGame(name, price) {
+  const message = document.getElementById("storeMessage");
+
   if (data.purchasedGames.includes(name)) {
-    document.getElementById("storeMessage").textContent =
-      "You already own this game!";
+    message.textContent = t("gameOwned", { name });
     return;
   }
 
   if (data.coins < price) {
-    document.getElementById("storeMessage").textContent =
-      "Not enough coins!";
+    message.textContent = t("noCoins");
     return;
   }
 
@@ -235,435 +341,373 @@ function buyGame(name, price) {
   data.purchasedGames.push(name);
 
   saveData();
-  updateStore();
-  updateDashboard();
+  refreshAll();
 
-  document.getElementById("storeMessage").textContent =
-    "Purchase successful! " + name + " added to your library.";
+  message.textContent = t("purchased", { name });
 }
 
 function updateStore() {
-  document.getElementById("storeCoins").textContent = data.coins;
+  const list = document.getElementById("purchasedGames");
+  if (!list) return;
 
-  const list = document.getElementById("purchasedList");
   list.innerHTML = "";
 
-  data.purchasedGames.forEach(game => {
-    const li = document.createElement("li");
-    li.textContent = game;
-    list.appendChild(li);
+  if (data.purchasedGames.length === 0) {
+    const item = document.createElement("li");
+    item.textContent = t("noPurchases");
+    list.appendChild(item);
+  } else {
+    data.purchasedGames.forEach(game => {
+      const item = document.createElement("li");
+      item.textContent = game;
+      list.appendChild(item);
+    });
+  }
+}
+
+// FRIENDS
+
+function addFriend() {
+  const input = document.getElementById("friendName");
+  const name = input.value.trim();
+  const message = document.getElementById("friendMessage");
+
+  if (!name) {
+    message.textContent = t("enterFriend");
+    return;
+  }
+
+  if (name === data.username) {
+    message.textContent = t("noSelf");
+    return;
+  }
+
+  if (data.friends.includes(name)) {
+    message.textContent = t("alreadyFriend");
+    return;
+  }
+
+  data.friends.push(name);
+  input.value = "";
+  saveData();
+  updateFriends();
+  message.textContent = t("friendAdded");
+}
+
+function updateFriends() {
+  const list = document.getElementById("friendsList");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  data.friends.forEach((friend, index) => {
+    const item = document.createElement("li");
+    item.textContent = friend + " ";
+
+    const removeButton = document.createElement("button");
+    removeButton.textContent = data.language === "ar" ? "حذف" : "Remove";
+
+    removeButton.onclick = () => {
+      data.friends.splice(index, 1);
+      saveData();
+      updateFriends();
+    };
+
+    item.appendChild(removeButton);
+    list.appendChild(item);
   });
 }
 
 // GIFTS
 
 function sendGift() {
-  const friend = document.getElementById("giftFriend").value;
-  const amount = Number(document.getElementById("giftItem").value);
+  const friend = document.getElementById("giftFriend").value.trim();
+  const gift = document.getElementById("giftItem").value;
   const message = document.getElementById("giftMessage");
 
-  if (!friend || !data.friends.includes(friend)) {
-    message.textContent = "Choose a valid friend first.";
+  if (!friend) {
+    message.textContent = t("enterGiftFriend");
     return;
   }
 
-  if (data.coins < amount) {
-    message.textContent = "Not enough coins!";
+  if (!data.friends.includes(friend)) {
+    message.textContent = t("addFriendFirst");
     return;
   }
 
-  data.coins -= amount;
-  data.gifts.push({
-    friend: friend,
-    amount: amount,
-    date: new Date().toLocaleDateString()
-  });
+  if (gift === "100 Coins") {
+    if (data.coins < 100) {
+      message.textContent = t("noCoins");
+      return;
+    }
+    data.coins -= 100;
+  }
 
+  data.gifts.push("Sent " + gift + " to " + friend);
   saveData();
-  updateDashboard();
+  refreshAll();
+  message.textContent = t("giftSent");
+}
 
-  message.textContent =
-    "🎁 Demo gift of " + amount + " coins recorded for " + friend + "!";
+function updateGifts() {
+  const list = document.getElementById("giftHistory");
+  if (!list) return;
+
+  list.innerHTML = "";
+
+  data.gifts.forEach(gift => {
+    const item = document.createElement("li");
+    item.textContent = gift;
+    list.appendChild(item);
+  });
 }
 
 // PARTY
 
 function createParty() {
-  data.partyCreated = true;
-  data.partyMembers = [];
+  const input = document.getElementById("partyName");
+  const name = input.value.trim();
 
-  saveData();
-  updateParty();
-}
-
-function addPartyMember() {
-  const friend = document.getElementById("partyFriend").value;
-
-  if (!data.partyCreated) {
-    alert("Create a party first!");
+  if (!name) {
+    document.getElementById("partyMessage").textContent = t("enterParty");
     return;
   }
 
-  if (!friend || !data.friends.includes(friend)) {
-    alert("Choose a friend first!");
-    return;
-  }
-
-  if (data.partyMembers.includes(friend)) {
-    alert("This friend is already in your party!");
-    return;
-  }
-
-  data.partyMembers.push(friend);
+  data.parties.push(name);
+  input.value = "";
   saveData();
-  updateParty();
+  updateParties();
+
+  document.getElementById("partyMessage").textContent = t("partyCreated");
 }
 
-function endParty() {
-  data.partyCreated = false;
-  data.partyMembers = [];
+function updateParties() {
+  const list = document.getElementById("partyList");
+  if (!list) return;
 
-  saveData();
-  updateParty();
-}
-
-function updateParty() {
-  document.getElementById("partyStatus").textContent =
-    data.partyCreated ? "Your party is active!" : "No party created.";
-
-  const list = document.getElementById("partyMembers");
   list.innerHTML = "";
 
-  data.partyMembers.forEach(member => {
-    const li = document.createElement("li");
-    li.textContent = member;
-    list.appendChild(li);
+  data.parties.forEach(party => {
+    const item = document.createElement("li");
+    item.textContent = party;
+    list.appendChild(item);
   });
-
-  updateFriendSelect("partyFriend");
 }
 
-// DISC DRIVE
+// DISC
 
 function insertDisc() {
-  data.discInserted = true;
+  data.discStatus = true;
   saveData();
   updateDisc();
 }
 
 function ejectDisc() {
-  data.discInserted = false;
+  data.discStatus = false;
   saveData();
   updateDisc();
 }
 
 function updateDisc() {
-  document.getElementById("discStatus").textContent =
-    data.discInserted
-      ? "💿 Disc inserted successfully!"
-      : "No disc inserted.";
+  const status = document.getElementById("discStatus");
+  if (!status) return;
 
-  document.getElementById("discAchievement").textContent =
-    data.discInserted ? "Disc Ready!" : "";
+  status.textContent = data.discStatus
+    ? t("discInserted")
+    : t("noDisc");
 }
 
 // STORAGE
 
-function installDemo() {
-  const message = document.getElementById("storageMessage");
-
-  if (data.installedDemo) {
-    message.textContent = "Demo game is already installed!";
-    return;
-  }
-
-  if (data.usedStorage + 2 > 16) {
-    message.textContent = "Not enough storage!";
-    return;
-  }
-
-  data.usedStorage += 2;
-  data.installedDemo = true;
-
-  saveData();
-  updateStorage();
-  updateDashboard();
-
-  message.textContent = "Demo game installed!";
-}
-
-function resetStorage() {
-  data.usedStorage = 0;
-  data.installedDemo = false;
-
-  saveData();
-  updateStorage();
-  updateDashboard();
-
-  document.getElementById("storageMessage").textContent =
-    "Demo storage reset.";
-}
-
 function updateStorage() {
-  document.getElementById("storageDetails").textContent =
-    data.usedStorage + " TB used / 16 TB";
+  const used = document.getElementById("usedStorage");
+  const free = document.getElementById("freeStorage");
+  const fill = document.getElementById("storageFill");
 
-  document.getElementById("storageProgress").style.width =
-    (data.usedStorage / 16 * 100) + "%";
-}
+  if (!used || !free || !fill) return;
 
-// CONTROLLER
+  used.textContent = data.usedStorage;
+  free.textContent = 16384 - data.usedStorage;
 
-function controllerAction(action) {
-  document.getElementById("controllerMessage").textContent =
-    "Controller button pressed: " + action;
-}
-
-// GALLERY
-
-function saveGalleryImage() {
-  const file = document.getElementById("galleryFile").files[0];
-  const message = document.getElementById("galleryMessage");
-
-  if (!file) {
-    message.textContent = "Choose an image first.";
-    return;
-  }
-
-  if (!file.type.startsWith("image/")) {
-    message.textContent = "Please choose an image file.";
-    return;
-  }
-
-  if (file.size > 1000000) {
-    message.textContent = "Choose an image smaller than 1 MB.";
-    return;
-  }
-
-  const reader = new FileReader();
-
-  reader.onload = function() {
-    data.galleryImage = reader.result;
-    saveData();
-    updateGallery();
-    message.textContent = "Image saved!";
-  };
-
-  reader.readAsDataURL(file);
-}
-
-function updateGallery() {
-  const preview = document.getElementById("galleryPreview");
-  preview.innerHTML = "";
-
-  if (data.galleryImage) {
-    const img = document.createElement("img");
-    img.src = data.galleryImage;
-    img.alt = "Saved gallery image";
-    preview.appendChild(img);
-  }
-}
-
-// SETTINGS
-
-function saveSettings() {
-  data.settings.theme =
-    document.getElementById("themeColor").value;
-
-  data.settings.volume =
-    Number(document.getElementById("volume").value);
-
-  data.settings.quality =
-    document.getElementById("quality").value;
-
-  saveData();
-  applySettings();
-
-  document.getElementById("volumeText").textContent =
-    data.settings.volume + "%";
-
-  document.getElementById("settingsMessage").textContent =
-    "Settings saved!";
-}
-
-function loadSettings() {
-  document.getElementById("themeColor").value =
-    data.settings.theme;
-
-  document.getElementById("volume").value =
-    data.settings.volume;
-
-  document.getElementById("quality").value =
-    data.settings.quality;
-
-  document.getElementById("volumeText").textContent =
-    data.settings.volume + "%";
-}
-
-function applySettings() {
-  document.documentElement.style.setProperty(
-    "--light-color",
-    data.settings.theme
-  );
-}
-
-// SECURITY
-
-function changePassword() {
-  const newPassword =
-    document.getElementById("newPassword").value.trim();
-
-  const message =
-    document.getElementById("securityMessage");
-
-  if (newPassword.length < 4) {
-    message.textContent =
-      "Password must be at least 4 characters.";
-    return;
-  }
-
-  data.password = newPassword;
-  saveData();
-
-  document.getElementById("newPassword").value = "";
-  message.textContent = "Password saved successfully!";
+  fill.style.width = (data.usedStorage / 16384 * 100) + "%";
 }
 
 // X-O GAME
 
 let xoBoard = ["", "", "", "", "", "", "", "", ""];
-let xoTurn = "X";
+let xoPlayer = "X";
 let xoFinished = false;
 
 function openXO() {
   closeGame();
-  document.getElementById("xoScreen").hidden = false;
+  document.getElementById("xoScreen").classList.remove("hidden");
   resetXO();
+}
+
+function updateXOStatus() {
+  const status = document.getElementById("xoStatus");
+  if (!status) return;
+
+  if (!xoFinished) {
+    status.textContent = t("playerTurn", { player: xoPlayer });
+  }
 }
 
 function xoMove(index) {
   if (xoBoard[index] !== "" || xoFinished) return;
 
-  xoBoard[index] = xoTurn;
+  xoBoard[index] = xoPlayer;
 
-  const cells = document.querySelectorAll(".xo-cell");
-  cells[index].textContent = xoTurn;
+  document.querySelectorAll("#xoBoard button")[index].textContent = xoPlayer;
 
-  if (checkWinner()) {
-    document.getElementById("xoMessage").textContent =
-      "🏆 Player " + xoTurn + " wins!";
-    xoFinished = true;
-    return;
-  }
-
-  if (xoBoard.every(cell => cell !== "")) {
-    document.getElementById("xoMessage").textContent =
-      "It's a draw!";
-    xoFinished = true;
-    return;
-  }
-
-  xoTurn = xoTurn === "X" ? "O" : "X";
-
-  document.getElementById("xoMessage").textContent =
-    "Player " + xoTurn + "'s turn";
-}
-
-function checkWinner() {
-  const wins = [
+  const winningLines = [
     [0,1,2], [3,4,5], [6,7,8],
     [0,3,6], [1,4,7], [2,5,8],
     [0,4,8], [2,4,6]
   ];
 
-  return wins.some(line =>
-    line.every(index => xoBoard[index] === xoTurn)
+  const winner = winningLines.some(line =>
+    line.every(position => xoBoard[position] === xoPlayer)
   );
+
+  if (winner) {
+    document.getElementById("xoStatus").textContent =
+      t("playerWins", { player: xoPlayer });
+    xoFinished = true;
+    return;
+  }
+
+  if (xoBoard.every(cell => cell !== "")) {
+    document.getElementById("xoStatus").textContent = t("draw");
+    xoFinished = true;
+    return;
+  }
+
+  xoPlayer = xoPlayer === "X" ? "O" : "X";
+  updateXOStatus();
 }
 
 function resetXO() {
   xoBoard = ["", "", "", "", "", "", "", "", ""];
-  xoTurn = "X";
+  xoPlayer = "X";
   xoFinished = false;
 
-  document.querySelectorAll(".xo-cell").forEach(cell => {
-    cell.textContent = "";
+  document.querySelectorAll("#xoBoard button").forEach(button => {
+    button.textContent = "";
   });
 
-  document.getElementById("xoMessage").textContent =
-    "Player X's turn";
+  updateXOStatus();
 }
 
-// RACING GAME
+// THREE-LANE RACING GAME
 
 let raceRunning = false;
 let raceFrame = null;
-let carX = 130;
-let enemyX = 100;
+let playerLane = 1;
+let enemyLane = 0;
 let enemyY = -100;
 let raceScore = 0;
-let carDirection = 0;
+let roadOffset = 0;
 
-const canvas = document.getElementById("raceCanvas");
-const ctx = canvas.getContext("2d");
-
-function drawRace() {
-  ctx.clearRect(0, 0, 300, 420);
-
-  ctx.fillStyle = "#24733b";
-  ctx.fillRect(0, 0, 300, 420);
-
-  ctx.fillStyle = "#444";
-  ctx.fillRect(45, 0, 210, 420);
-
-  ctx.strokeStyle = "white";
-  ctx.lineWidth = 4;
-  ctx.setLineDash([25, 20]);
-  ctx.beginPath();
-  ctx.moveTo(150, 0);
-  ctx.lineTo(150, 420);
-  ctx.stroke();
-  ctx.setLineDash([]);
-
-  // Player car
-  ctx.fillStyle = "#168bff";
-  ctx.fillRect(carX, 335, 40, 65);
-
-  ctx.fillStyle = "white";
-  ctx.fillRect(carX + 8, 343, 24, 15);
-
-  // Enemy car
-  ctx.fillStyle = "#e34b5b";
-  ctx.fillRect(enemyX, enemyY, 40, 65);
-
-  ctx.fillStyle = "white";
-  ctx.fillRect(enemyX + 8, enemyY + 8, 24, 15);
+function laneX(lane) {
+  return 55 + lane * 95;
 }
 
 function openRacing() {
   closeGame();
-  document.getElementById("racingScreen").hidden = false;
+
+  document.getElementById("racingScreen").classList.remove("hidden");
+  document.getElementById("carColor").value = data.carColor;
+
+  playerLane = 1;
+  enemyLane = 0;
+  enemyY = -100;
+  raceScore = 0;
+  roadOffset = 0;
+
+  document.getElementById("raceScore").textContent = "0";
+  document.getElementById("raceMessage").textContent = "";
+
+  drawRace();
+}
+
+function changeCarColor() {
+  data.carColor = document.getElementById("carColor").value;
+  saveData();
   drawRace();
 }
 
 function moveCar(direction) {
-  carDirection = direction;
+  if (!document.getElementById("racingScreen").classList.contains("hidden")) {
+    playerLane += direction;
+
+    if (playerLane < 0) playerLane = 0;
+    if (playerLane > 2) playerLane = 2;
+
+    drawRace();
+  }
 }
 
-function stopCar() {
-  carDirection = 0;
+function drawCar(ctx, x, y, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x, y, 40, 65);
+
+  ctx.fillStyle = "#9ddcff";
+  ctx.fillRect(x + 7, y + 8, 26, 17);
+
+  ctx.fillStyle = "#111111";
+  ctx.fillRect(x - 5, y + 10, 6, 17);
+  ctx.fillRect(x + 39, y + 10, 6, 17);
+  ctx.fillRect(x - 5, y + 42, 6, 17);
+  ctx.fillRect(x + 39, y + 42, 6, 17);
+}
+
+function drawRace() {
+  const canvas = document.getElementById("raceCanvas");
+  if (!canvas) return;
+
+  const ctx = canvas.getContext("2d");
+
+  // Background
+  ctx.fillStyle = "#287b36";
+  ctx.fillRect(0, 0, 300, 420);
+
+  // Road with three lanes
+  ctx.fillStyle = "#333333";
+  ctx.fillRect(30, 0, 240, 420);
+
+  // Road edges
+  ctx.fillStyle = "#eeeeee";
+  ctx.fillRect(30, 0, 5, 420);
+  ctx.fillRect(265, 0, 5, 420);
+
+  // Lane separators
+  ctx.fillStyle = "#ffffff";
+
+  for (let y = -60; y < 420; y += 90) {
+    ctx.fillRect(110, y + roadOffset, 4, 45);
+    ctx.fillRect(190, y + roadOffset, 4, 45);
+  }
+
+  // Enemy car
+  drawCar(ctx, laneX(enemyLane), enemyY, "#ff3333");
+
+  // Player car
+  drawCar(ctx, laneX(playerLane), 330, data.carColor);
 }
 
 function startRace() {
-  stopRace();
+  if (raceRunning) return;
 
-  carX = 130;
-  enemyX = 100;
+  raceRunning = true;
+  playerLane = 1;
+  enemyLane = Math.floor(Math.random() * 3);
   enemyY = -100;
   raceScore = 0;
-  raceRunning = true;
+  roadOffset = 0;
 
-  document.getElementById("raceScore").textContent = "Score: 0";
+  document.getElementById("raceScore").textContent = "0";
+  document.getElementById("raceMessage").textContent = t("raceStarted");
 
   raceLoop();
 }
@@ -671,53 +715,156 @@ function startRace() {
 function raceLoop() {
   if (!raceRunning) return;
 
-  carX += carDirection * 5;
-  carX = Math.max(50, Math.min(210, carX));
+  enemyY += 5;
+  roadOffset = (roadOffset + 5) % 90;
 
-  enemyY += 4;
-
-  if (enemyY > 430) {
+  // Enemy reaches the bottom
+  if (enemyY > 420) {
     enemyY = -80;
-    enemyX = Math.random() > 0.5 ? 75 : 185;
-    raceScore += 1;
+    enemyLane = Math.floor(Math.random() * 3);
 
-    document.getElementById("raceScore").textContent =
-      "Score: " + raceScore;
+    raceScore += 10;
+    document.getElementById("raceScore").textContent = raceScore;
   }
 
-  const collision =
-    carX < enemyX + 40 &&
-    carX + 40 > enemyX &&
-    335 < enemyY + 65 &&
-    400 > enemyY;
+  // Collision: same lane and overlapping cars
+  const sameLane = playerLane === enemyLane;
+  const hit = sameLane && enemyY + 65 > 330 && enemyY < 395;
 
-  drawRace();
-
-  if (collision) {
+  if (hit) {
     raceRunning = false;
-    document.getElementById("raceScore").textContent =
-      "Game Over! Score: " + raceScore;
+    document.getElementById("raceMessage").textContent =
+      t("gameOver", { score: raceScore });
+    drawRace();
     return;
   }
 
+  drawRace();
   raceFrame = requestAnimationFrame(raceLoop);
 }
 
-function stopRace() {
-  raceRunning = false;
-  carDirection = 0;
+function updateRaceMessage() {
+  // Keep the current race result visible when changing language.
+  const message = document.getElementById("raceMessage");
+  if (!message) return;
 
-  if (raceFrame) {
-    cancelAnimationFrame(raceFrame);
+  if (raceRunning) {
+    message.textContent = t("raceStarted");
   }
 }
 
 function closeGame() {
-  document.getElementById("xoScreen").hidden = true;
-  document.getElementById("racingScreen").hidden = true;
-  stopRace();
+  raceRunning = false;
+
+  if (raceFrame) {
+    cancelAnimationFrame(raceFrame);
+    raceFrame = null;
+  }
+
+  const xo = document.getElementById("xoScreen");
+  const racing = document.getElementById("racingScreen");
+
+  if (xo) xo.classList.add("hidden");
+  if (racing) racing.classList.add("hidden");
 }
 
-// STARTUP
+// KEYBOARD CONTROLS FOR RACING
 
-loadData();
+document.addEventListener("keydown", function(event) {
+  if (document.getElementById("racingScreen").classList.contains("hidden")) {
+    return;
+  }
+
+  if (event.key === "ArrowLeft" || event.key.toLowerCase() === "a") {
+    moveCar(-1);
+  }
+
+  if (event.key === "ArrowRight" || event.key.toLowerCase() === "d") {
+    moveCar(1);
+  }
+});
+
+// GALLERY
+
+function saveGalleryImage() {
+  const input = document.getElementById("galleryImage");
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (file.size > 1024 * 1024) {
+    alert(t("chooseSmallImage"));
+    input.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(event) {
+    data.galleryImage = event.target.result;
+    saveData();
+    updateGallery();
+  };
+
+  reader.readAsDataURL(file);
+}
+
+function updateGallery() {
+  const preview = document.getElementById("galleryPreview");
+  if (!preview) return;
+
+  preview.innerHTML = "";
+
+  if (data.galleryImage) {
+    const image = document.createElement("img");
+    image.src = data.galleryImage;
+    image.alt = "Gallery image";
+    preview.appendChild(image);
+  }
+}
+
+// SETTINGS
+
+function changeTheme() {
+  data.theme = document.getElementById("themeSelect").value;
+  applyTheme();
+  saveData();
+}
+
+function applyTheme() {
+  document.body.classList.toggle("light-theme", data.theme === "light");
+}
+
+function saveSettings() {
+  data.volume = Number(document.getElementById("volume").value);
+  data.quality = document.getElementById("quality").value;
+
+  saveData();
+
+  document.getElementById("settingsMessage").textContent =
+    t("settingsSaved");
+}
+
+// SECURITY
+
+function changePassword() {
+  const newPassword = document.getElementById("newPassword").value;
+  const message = document.getElementById("securityMessage");
+
+  if (newPassword.length < 4) {
+    message.textContent = t("shortPassword");
+    return;
+  }
+
+  data.password = newPassword;
+  document.getElementById("newPassword").value = "";
+
+  saveData();
+  message.textContent = t("passwordChanged");
+}
+
+// INITIAL SETTINGS
+
+document.getElementById("languageSelect").value = data.language;
+applyTheme();
+applyLanguage();
